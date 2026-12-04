@@ -3,8 +3,9 @@
 
 ## Что проверяется
 **UI ([saucedemo.com](https://www.saucedemo.com))**
-- успешный вход
-- вход с неверным паролем
+- вход: успешный и с неверным паролем
+- оформление заказа: успешное и негативные сценарии
+- корзина: добавление и удаление товара
 - e2e: покупка товара от входа до подтверждения заказа
 
 **API ([jsonplaceholder.typicode.com](https://jsonplaceholder.typicode.com))**
@@ -16,8 +17,16 @@
 - Playwright, TypeScript
 - Page Object
 - кастомные фикстуры
+- группировка тестов и теги
 
 ## Структура
 - `pages/` — Page Object классы
 - `fixtures/` — фикстуры страниц
 - `tests/` — тесты
+
+## Как запустить
+```bash
+npm install
+npx playwright install
+npx playwright test
+```
