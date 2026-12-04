@@ -7,6 +7,7 @@ export class CartPage {
     readonly continueButton: Locator
     readonly checkoutButton: Locator
     readonly itemName: Locator
+    readonly removeFromCartButton: Locator
 
     constructor(page: Page) {
         this.page = page;
@@ -15,10 +16,11 @@ export class CartPage {
         this.continueButton = page.getByTestId('continue');
         this.checkoutButton = page.getByTestId('checkout');
         this.itemName = page.getByTestId('inventory-item-name');
+        this.removeFromCartButton = page.getByTestId('remove-sauce-labs-backpack');
     }
 
     async removeFromCart() {
-        await this.removeButton.click();
+        await this.removeFromCartButton.click();
     }
 
     async goToCart() {

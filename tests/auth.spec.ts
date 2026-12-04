@@ -10,6 +10,22 @@ test('Неуспешный вход в систему', async ({ loginPage }) =>
     await expect(loginPage.errorMessage).toContainText('Username and password do not match');
 });
 
+test('Удаление товара из корзины', async ({ loginPage, catalogPage, productPage, cartPage, page }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
+    await expect(page).toHaveURL('/inventory.html');
+
+    await catalogPage.openProduct('Sauce Labs Backpack');
+
+    await productPage.addToCart();
+    await expect(productPage.removeButton).toHaveText('Remove');
+    await productPage.goToBasket();
+
+    await expect(cartPage.page).toHaveURL('/cart.html');
+    await expect(cartPage.itemName).toHaveText('Sauce Labs Backpack');
+    await cartPage.removeFromCart();
+    await expect(cartPage.itemName).not.toBeVisible();
+});
+
 test('e2e - Покупка товара', async ({ loginPage, catalogPage, productPage, cartPage, checkoutPage, page }) => {
     await loginPage.login('standard_user', 'secret_sauce');
     await expect(page).toHaveURL('/inventory.html');
